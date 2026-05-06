@@ -3,12 +3,39 @@ from django.db import IntegrityError
 from django.http import HttpResponse, HttpResponseRedirect, HttpRequest
 from django.shortcuts import render
 from django.urls import reverse
+from django import forms
+from django.contrib import messages
 
-from .models import User
+
+from .models import User, Post
 
 
-def index(request):
-    return render(request, "network/index.html")
+class NewPostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = ["content"]
+        labels = {"content": ""}
+
+
+def index(request: HttpRequest):
+    if request.method == "GET":
+        posts = Post.objects.all()
+        return render(
+            request,
+            "network/index.html",
+            {"form": NewPostForm(), "posts": posts},
+        )
+    new_post_form = NewPostForm(request.POST)
+    if not new_post_form.is_valid():
+        return render(request, "network/index.html", {"form": new_post_form})
+    new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
+    messages.add_message(request, messages.SUCCESS, "Post successfully created")
+    posts = Post.objects.all()
+    return render(
+        request,
+        "network/index.html",
+        {"form": NewPostForm(), "posts": posts},
+    )
 
 
 def login_view(request: HttpRequest):
