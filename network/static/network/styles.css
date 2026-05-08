@@ -1,4 +1,4 @@
-div#new-post {
+.post {
     display: flex;
     border-style: solid;
     border-color: grey;
@@ -6,6 +6,7 @@ div#new-post {
     padding: 15px;
     border-radius: 5px;
     border-width: 1px;
+    margin-bottom: 15px;
 }
 
 textarea#id_content {
