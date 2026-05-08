@@ -19,7 +19,7 @@ class NewPostForm(forms.ModelForm):
 
 def index(request: HttpRequest):
     if request.method == "GET":
-        posts = Post.objects.all()
+        posts = Post.objects.all().order_by("-created_at")
         return render(
             request,
             "network/index.html",
@@ -30,7 +30,7 @@ def index(request: HttpRequest):
         return render(request, "network/index.html", {"form": new_post_form})
     new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
     messages.add_message(request, messages.SUCCESS, "Post successfully created")
-    posts = Post.objects.all()
+    posts = Post.objects.all().order_by("-created_at")
     return render(
         request,
         "network/index.html",
