@@ -27,7 +27,7 @@ class Post(models.Model):
     )
     content = models.TextField(max_length=POST_MAXLENGTH)
     created_at = models.DateTimeField(auto_now_add=True)
-    likes = models.IntegerField(default=0)
+    likes = models.ManyToManyField(User, related_name="liked_posts", blank=True)
 
     def __str__(self) -> str:
         return f"{self.user.username} posted '{self.content}'"
@@ -47,46 +47,7 @@ class Comment(models.Model):
     )
     content = models.TextField(max_length=POST_MAXLENGTH)
     created_at = models.DateTimeField(auto_now_add=True)
-    likes = models.IntegerField(default=0)
+    likes = models.ManyToManyField(User, related_name="liked_comments", blank=True, default=None)
 
     def __str__(self) -> str:
         return f"{self.user.username} commented '{self.content}' on post {self.post.id}"
-
-
-class Like(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user_likes")
-    post = models.ForeignKey(
-        Post,
-        on_delete=models.CASCADE,
-        related_name="post_likes",
-        blank=True,
-        null=True,
-    )
-    comment = models.ForeignKey(
-        Comment,
-        on_delete=models.CASCADE,
-        related_name="comment_likes",
-        blank=True,
-        null=True,
-    )
-
-    class Meta:
-        unique_together = ("user", "post", "comment")
-
-    def clean(self):
-        if not (self.post or self.comment):
-            raise ValidationError(
-                "Like must be associated with either a post or a comment"
-            )
-        if self.post and self.comment:
-            raise ValidationError(
-                "Like cannot be associated with both a post and a comment"
-            )
-
-    def __str__(self) -> str:
-        if self.post:
-            return f"{self.user.username} likes post {self.post.id}"
-        elif self.comment:
-            return f"{self.user.username} likes comment {self.comment.id}"
-        else:
-            return f"{self.user.username} created an invalid like"
