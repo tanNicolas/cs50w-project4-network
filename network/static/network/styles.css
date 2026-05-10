@@ -17,3 +17,7 @@ textarea#id_content {
 div.body {
     margin: 10px;
 }
+
+p.liked {
+    color: red;
+}

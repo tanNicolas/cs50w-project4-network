@@ -28,6 +28,12 @@
             <h2>{{ post.user.username }}</h2>
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
+            {% if user in post.likes.all %}
+            <p class="liked">❤︎{{ post.likes.count }}</p>
+            {% else %}
+            <p>♡{{ post.likes.count }}</p>
+            {% endif %}
+            Comment
         </div>
     {% endfor %}
 
