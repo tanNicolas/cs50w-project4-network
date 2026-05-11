@@ -23,18 +23,34 @@
             </form>
         </div>
     {% endif %}
-    {% for post in posts %}
+    {% for post in page_obj %}
         <div class="post">
             <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
             {% if user in post.likes.all %}
-            <p class="liked">❤︎{{ post.likes.count }}</p>
+                <p class="liked">❤︎{{ post.likes.count }}</p>
             {% else %}
-            <p>♡{{ post.likes.count }}</p>
+                <p>♡{{ post.likes.count }}</p>
             {% endif %}
             Comment
         </div>
     {% endfor %}
+
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}"><< previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">next >></a>
+            {% endif %}
+        </span>
+    </div>
 
 {% endblock %}

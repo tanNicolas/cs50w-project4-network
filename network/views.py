@@ -5,6 +5,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django import forms
 from django.contrib import messages
+from django.core.paginator import Paginator
 
 
 from .models import User, Post
@@ -20,10 +21,13 @@ class NewPostForm(forms.ModelForm):
 def index(request: HttpRequest):
     if request.method == "GET":
         posts = Post.objects.all().order_by("-created_at")
+        paginator = Paginator(posts, 10)
+        page_number = request.GET.get('page')
+        page_obj = paginator.get_page(page_number)
         return render(
             request,
             "network/index.html",
-            {"form": NewPostForm(), "posts": posts},
+            {"form": NewPostForm(), "page_obj": page_obj},
         )
     new_post_form = NewPostForm(request.POST)
     if not new_post_form.is_valid():
@@ -31,10 +35,13 @@ def index(request: HttpRequest):
     new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
     messages.add_message(request, messages.SUCCESS, "Post successfully created")
     posts = Post.objects.all().order_by("-created_at")
+    paginator = Paginator(posts, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
     return render(
         request,
         "network/index.html",
-        {"form": NewPostForm(), "posts": posts},
+        {"form": NewPostForm(), "page_obj": page_obj},
     )
 
 
