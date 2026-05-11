@@ -22,7 +22,7 @@ def index(request: HttpRequest):
     if request.method == "GET":
         posts = Post.objects.all().order_by("-created_at")
         paginator = Paginator(posts, 10)
-        page_number = request.GET.get('page')
+        page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         return render(
             request,
@@ -36,7 +36,7 @@ def index(request: HttpRequest):
     messages.add_message(request, messages.SUCCESS, "Post successfully created")
     posts = Post.objects.all().order_by("-created_at")
     paginator = Paginator(posts, 10)
-    page_number = request.GET.get('page')
+    page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     return render(
         request,
@@ -106,6 +106,11 @@ def register(request: HttpRequest):
 def profile(request: HttpRequest, username: str):
     profile_user = User.objects.filter(username=username).first()
     posts = Post.objects.filter(user=profile_user).order_by("-created_at")
+    paginator = Paginator(posts, 10)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
     return render(
-        request, "network/profile.html", {"posts": posts, "profile_user": profile_user}
+        request,
+        "network/profile.html",
+        {"page_obj": page_obj, "profile_user": profile_user},
     )
