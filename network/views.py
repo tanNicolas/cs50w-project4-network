@@ -96,5 +96,9 @@ def register(request: HttpRequest):
         return render(request, "network/register.html")
 
 
-def profile(request: HttpRequest):
-    return render(request, "network/profile.html")
+def profile(request: HttpRequest, username: str):
+    profile_user = User.objects.filter(username=username).first()
+    posts = Post.objects.filter(user=profile_user).order_by("-created_at")
+    return render(
+        request, "network/profile.html", {"posts": posts, "profile_user": profile_user}
+    )

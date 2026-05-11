@@ -2,6 +2,22 @@
 
 {% block body %}
 
-<div>👤Followers</div>
+<div>
+    <h1>{{ profile_user.username }}'s profile</h1>
+    <h2>👤{{ profile_user.followers.count }} followers · {{ profile_user.following.count }} following </h2>
+</div>
+{% for post in posts %}
+<div class="post">
+    <h2>{{ post.user.username }}</h2>
+    <p>{{ post.content }}</p>
+    <p>{{ post.created_at }}</p>
+    {% if user in post.likes.all %}
+    <p class="liked">❤︎{{ post.likes.count }}</p>
+    {% else %}
+    <p>♡{{ post.likes.count }}</p>
+    {% endif %}
+    Comment
+</div>
+{% endfor %}
 
 {% endblock %}
