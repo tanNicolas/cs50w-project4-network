@@ -14,7 +14,7 @@
     {% endif %}
     <h1>All Posts</h1>
     {% if user.is_authenticated %}
-        <div class="post">
+        <div class="boxed">
             <h2>New Post</h2>
             <form action="{% url 'index' %}" method="post">
                 {% csrf_token %}
@@ -24,7 +24,7 @@
         </div>
     {% endif %}
     {% for post in page_obj %}
-        <div class="post">
+        <div class="boxed">
             <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>

@@ -1,4 +1,4 @@
-.post {
+.boxed {
     display: flex;
     border-style: solid;
     border-color: grey;
@@ -20,4 +20,13 @@ div.body {
 
 p.liked {
     color: red;
+}
+
+.profile-info {
+    text-align: center;
+}
+
+button#follow-unfollow {
+    width: fit-content;
+    align-self: center;
 }
