@@ -23,9 +23,15 @@
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
             {% if user in post.likes.all %}
-                <p class="liked">❤︎{{ post.likes.count }}</p>
+                <p>
+                    <span class="heart"><a class="liked" href="#">❤︎</a></span>
+                    <span class="like-number">{{ post.likes.count }}</span>
+                </p>
             {% else %}
-                <p>♡{{ post.likes.count }}</p>
+                <p>
+                    <span class="heart"><a class="not-liked" href="#">♡</a></span>
+                    <span class="like-number">{{ post.likes.count }}</span>
+                </p>
             {% endif %}
             Comment
         </div>
