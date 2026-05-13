@@ -18,10 +18,6 @@ div.body {
     margin: 10px;
 }
 
-p.liked {
-    color: red;
-}
-
 .profile-info {
     text-align: center;
 }
@@ -29,4 +25,19 @@ p.liked {
 button#follow-unfollow {
     width: fit-content;
     align-self: center;
+}
+
+p {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+a.not-liked {
+    text-decoration: none;
+    color: black;
+}
+
+a.liked {
+    color: red;
+    text-decoration: none;
 }
