@@ -2,50 +2,50 @@
 
 {% block body %}
 
-<div class="profile-info boxed">
-    <h1>{{ profile_user.username }}'s profile</h1>
-    <h2>👤{{ profile_user.followers.count }} followers · {{ profile_user.following.count }} following </h2>
-    {% if user.is_authenticated %}
-    {% if user != profile_user %}
-    {% if profile_user not in user.followers.all %}
-        <button id="follow-unfollow" type="button" class="btn btn-primary">Follow</button>
-    {% else %}
-        <button id="follow-unfollow" type="button" class="btn btn-primary">Unfollow</button>
-    {% endif %}
-    {% endif %}
-    {% endif %}
-
-</div>
-<hr>
-{% for post in page_obj %}
-<div class="boxed">
-    <h2>{{ post.user.username }}</h2>
-    <p>{{ post.content }}</p>
-    <p>{{ post.created_at }}</p>
-    {% if user in post.likes.all %}
-    <p class="liked">❤︎{{ post.likes.count }}</p>
-    {% else %}
-    <p>♡{{ post.likes.count }}</p>
-    {% endif %}
-    Comment
-</div>
-{% endfor %}
-
-<div class="pagination">
-    <span class="step-links">
-        {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}">
-            << previous</a>
+    <div class="profile-info boxed">
+        <h1>{{ profile_user.username }}'s profile</h1>
+        <h2>👤{{ profile_user.followers.count }} followers · {{ profile_user.following.count }} following </h2>
+        {% if user.is_authenticated %}
+            {% if user != profile_user %}
+                {% if profile_user in user.followers.all %}
+                    <button id="follow-unfollow" type="button" class="btn btn-primary">Unfollow</button>
+                {% else %}
+                    <button id="follow-unfollow" type="button" class="btn btn-primary">Follow</button>
                 {% endif %}
+            {% endif %}
+        {% endif %}
 
-                <span class="current">
-                    [Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}]
-                </span>
+    </div>
+    <hr>
+    {% for post in page_obj %}
+        <div class="boxed">
+            <h2>{{ post.user.username }}</h2>
+            <p>{{ post.content }}</p>
+            <p>{{ post.created_at }}</p>
+            {% if user in post.likes.all %}
+                <p class="liked">❤︎{{ post.likes.count }}</p>
+            {% else %}
+                <p>♡{{ post.likes.count }}</p>
+            {% endif %}
+            Comment
+        </div>
+    {% endfor %}
 
-                {% if page_obj.has_next %}
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">
+                    << previous</a>
+            {% endif %}
+
+            <span class="current">
+                [Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}]
+            </span>
+
+            {% if page_obj.has_next %}
                 <a href="?page={{ page_obj.next_page_number }}">next >></a>
-                {% endif %}
-    </span>
-</div>
+            {% endif %}
+        </span>
+    </div>
 
 {% endblock %}
