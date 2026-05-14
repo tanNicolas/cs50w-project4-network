@@ -1,11 +1,13 @@
 {% extends "network/layout.html" %}
+{% load static %}
+
 
 {% block body %}
     {% if messages %}
         {% for message in messages %}
             {% if message.level == 40 %}
                 <div class="alert alert-danger" role="alert">
-            {% elif message.level == 25%}
+            {% elif message.level == 25 %}
                 <div class="alert alert-success" role="alert">
             {% endif %}
             <b>{{ message }}</b>
@@ -24,19 +26,19 @@
         </div>
     {% endif %}
     {% for post in page_obj %}
-        <div class="boxed">
+        <div class="boxed" id="post{{ post.id }}">
             <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
             {% if user in post.likes.all %}
                 <p>
-                    <span class="heart"><a class="liked" href="#">❤︎</a></span>
-                    <span class="like-number">{{ post.likes.count }}</span>
+                    <span class="heart"><a data-post-id="{{ post.id }}" class="liked" href="#">❤︎</a></span>
+                    <span class="likes-number">{{ post.likes.count }}</span>
                 </p>
             {% else %}
                 <p>
-                    <span class="heart"><a class="not-liked" href="#">♡</a></span>
-                    <span class="like-number">{{ post.likes.count }}</span>
+                    <span class="heart"><a data-post-id="{{ post.id }}" class="not-liked" href="#">♡</a></span>
+                    <span class="likes-number">{{ post.likes.count }}</span>
                 </p>
             {% endif %}
             Comment
@@ -60,4 +62,7 @@
         </span>
     </div>
 
+    {% block script %}
+        <script src="{% static 'network/network.js' %}"></script>
+    {% endblock %}
 {% endblock %}

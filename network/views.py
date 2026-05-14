@@ -1,11 +1,15 @@
 from django.contrib.auth import authenticate, login, logout
 from django.db import IntegrityError
-from django.http import HttpResponse, HttpResponseRedirect, HttpRequest
+from django.http import HttpResponse, HttpResponseRedirect, HttpRequest, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django import forms
 from django.contrib import messages
 from django.core.paginator import Paginator
+from django.views.decorators.csrf import csrf_exempt
+import json
+
+from django.contrib.auth.decorators import login_required
 
 
 from .models import User, Post
@@ -114,3 +118,19 @@ def profile(request: HttpRequest, username: str):
         "network/profile.html",
         {"page_obj": page_obj, "profile_user": profile_user},
     )
+
+
+@csrf_exempt
+@login_required
+def update_likes(request: HttpRequest):
+    username = request.user.get_username()
+    user = User.objects.get(username=username)
+    data = json.loads(request.body)
+    post_id = data["post_id"]
+    post = Post.objects.get(pk=post_id)
+    assert post
+    if request.user in post.likes.all():
+        post.likes.remove(user)
+    else:
+        post.likes.add(user)
+    return JsonResponse({}, status=200)
