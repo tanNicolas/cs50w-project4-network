@@ -1,4 +1,5 @@
 {% extends "network/layout.html" %}
+{% load static %}
 
 {% block body %}
 
@@ -18,19 +19,26 @@
     </div>
     <hr>
     {% for post in page_obj %}
-        <div class="boxed">
-            <h2>{{ post.user.username }}</h2>
+        <div class="boxed" id="post{{ post.id }}">
+            <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
-            {% if user in post.likes.all %}
-                <p>
-                    <span class="heart"><a class="liked" href="#">❤︎</a></span>
-                    <span class="like-number">{{ post.likes.count }}</span>
-                </p>
+            {% if user.is_authenticated %}
+                {% if user in post.likes.all %}
+                    <p>
+                        <span class="heart"><a data-post-id="{{ post.id }}" class="liked" href="#">❤︎</a></span>
+                        <span class="likes-number">{{ post.likes.count }}</span>
+                    </p>
+                {% else %}
+                    <p>
+                        <span class="heart"><a data-post-id="{{ post.id }}" class="not-liked" href="#">♡</a></span>
+                        <span class="likes-number">{{ post.likes.count }}</span>
+                    </p>
+                {% endif %}
             {% else %}
                 <p>
-                    <span class="heart"><a class="not-liked" href="#">♡</a></span>
-                    <span class="like-number">{{ post.likes.count }}</span>
+                    <span class="heart">♡</span>
+                    <span class="likes-number">{{ post.likes.count }}</span>
                 </p>
             {% endif %}
             Comment
@@ -53,5 +61,9 @@
             {% endif %}
         </span>
     </div>
+
+    {% block script %}
+        <script src="{% static 'network/network.js' %}"></script>
+    {% endblock %}
 
 {% endblock %}
