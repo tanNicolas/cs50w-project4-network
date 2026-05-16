@@ -23,7 +23,8 @@ div.body {
     text-align: center;
 }
 
-button#follow-unfollow {
+button#follow,
+button#unfollow {
     width: fit-content;
     align-self: center;
 }

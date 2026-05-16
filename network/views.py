@@ -108,7 +108,7 @@ def register(request: HttpRequest):
 
 
 def profile(request: HttpRequest, username: str):
-    profile_user = User.objects.filter(username=username).first()
+    profile_user = User.objects.get(username=username)
     posts = Post.objects.filter(user=profile_user).order_by("-created_at")
     paginator = Paginator(posts, 10)
     page_number = request.GET.get("page")
@@ -128,9 +128,33 @@ def update_likes(request: HttpRequest):
     data = json.loads(request.body)
     post_id = data["post_id"]
     post = Post.objects.get(pk=post_id)
-    assert post
     if request.user in post.likes.all():
         post.likes.remove(user)
     else:
         post.likes.add(user)
-    return JsonResponse({}, status=200)
+    return JsonResponse(
+        {
+            "message": "ok",
+        },
+        status=200,
+    )
+
+
+@csrf_exempt
+@login_required
+def follow_unfollow(request: HttpRequest):
+    username = request.user.get_username()
+    user = User.objects.get(username=username)
+    data = json.loads(request.body)
+    profile_id = data["profile_id"]
+    _profile = User.objects.get(pk=int(profile_id))
+    if _profile in user.following.all():
+        user.following.remove(_profile)
+    else:
+        user.following.add(_profile)
+    return JsonResponse(
+        {
+            "message": "ok",
+        },
+        status=200,
+    )

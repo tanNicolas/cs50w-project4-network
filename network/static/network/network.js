@@ -21,6 +21,19 @@ document.addEventListener('DOMContentLoaded', function () {
             this.classList.toggle("not-liked");
         });
     });
+    const followUnfollowButton = document.querySelector("button#follow, button#unfollow");
+    followUnfollowButton.addEventListener("click", function (event) {
+        console.log(this.dataset);
+        follow(this.dataset.profileId);
+        if (this.id === "unfollow") {
+            this.id = "follow";
+            this.textContent = "Follow";
+        }
+        else {
+            this.id = "unfollow";
+            this.textContent = "Unfollow";
+        }
+    })
 });
 
 function like(postId) {
@@ -28,6 +41,15 @@ function like(postId) {
         method: 'POST',
         body: JSON.stringify({
             post_id: postId,
+        })
+    })
+}
+
+function follow(profileId) {
+    fetch(`/follow`, {
+        method: 'POST',
+        body: JSON.stringify({
+            profile_id: profileId
         })
     })
 }

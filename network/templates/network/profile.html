@@ -9,9 +9,9 @@
         {% if user.is_authenticated %}
             {% if user != profile_user %}
                 {% if profile_user in user.followers.all %}
-                    <button id="follow-unfollow" type="button" class="btn btn-primary">Unfollow</button>
+                    <button id="unfollow" class="btn btn-primary" data-profile-id="{{ profile_user.id }}">Unfollow</button>
                 {% else %}
-                    <button id="follow-unfollow" type="button" class="btn btn-primary">Follow</button>
+                    <button id="follow" class="btn btn-primary" data-profile-id="{{ profile_user.id }}">Follow</button>
                 {% endif %}
             {% endif %}
         {% endif %}
