@@ -159,7 +159,7 @@ def following(request: HttpRequest):
     username = request.user.get_username()
     user = User.objects.get(username=username)
     following = user.following.all()
-    posts = Post.objects.filter(user__in=following)
+    posts = Post.objects.filter(user__in=following).order_by("-created_at")
     paginator = Paginator(posts, 10)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
