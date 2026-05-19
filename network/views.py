@@ -153,3 +153,18 @@ def follow_unfollow(request: HttpRequest):
     else:
         user.following.add(_profile)
     return JsonResponse({}, status=200)
+
+
+def following(request: HttpRequest):
+    username = request.user.get_username()
+    user = User.objects.get(username=username)
+    following = user.following.all()
+    posts = Post.objects.filter(user__in=following)
+    paginator = Paginator(posts, 10)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+    return render(
+        request,
+        "network/following.html",
+        {"page_obj": page_obj},
+    )
