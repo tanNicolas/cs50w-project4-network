@@ -8,10 +8,10 @@
         <h2>👤{{ profile_user.followers.count }} followers · {{ profile_user.following.count }} following </h2>
         {% if user.is_authenticated %}
             {% if user != profile_user %}
-                {% if profile_user in user.followers.all %}
-                    <button id="unfollow" class="btn btn-primary" data-profile-id="{{ profile_user.id }}">Unfollow</button>
-                {% else %}
+                {% if profile_user not in user.following.all %}
                     <button id="follow" class="btn btn-primary" data-profile-id="{{ profile_user.id }}">Follow</button>
+                {% else %}
+                    <button id="unfollow" class="btn btn-primary" data-profile-id="{{ profile_user.id }}">Unfollow</button>
                 {% endif %}
             {% endif %}
         {% endif %}

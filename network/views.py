@@ -152,9 +152,4 @@ def follow_unfollow(request: HttpRequest):
         user.following.remove(_profile)
     else:
         user.following.add(_profile)
-    return JsonResponse(
-        {
-            "message": "ok",
-        },
-        status=200,
-    )
+    return JsonResponse({}, status=200)
