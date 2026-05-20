@@ -22,7 +22,12 @@ class NewPostForm(forms.ModelForm):
 
 
 def index(request: HttpRequest):
-    if request.method == "GET":
+    if request.method == "POST":
+        new_post_form = NewPostForm(request.POST)
+        if not new_post_form.is_valid():
+            return render(request, "network/index.html", {"form": new_post_form})
+        new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
+        messages.add_message(request, messages.SUCCESS, "Post successfully created")
         posts = Post.objects.all().order_by("-created_at")
         paginator = Paginator(posts, 10)
         page_number = request.GET.get("page")
@@ -32,20 +37,16 @@ def index(request: HttpRequest):
             "network/index.html",
             {"form": NewPostForm(), "page_obj": page_obj},
         )
-    new_post_form = NewPostForm(request.POST)
-    if not new_post_form.is_valid():
-        return render(request, "network/index.html", {"form": new_post_form})
-    new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
-    messages.add_message(request, messages.SUCCESS, "Post successfully created")
-    posts = Post.objects.all().order_by("-created_at")
-    paginator = Paginator(posts, 10)
-    page_number = request.GET.get("page")
-    page_obj = paginator.get_page(page_number)
-    return render(
-        request,
-        "network/index.html",
-        {"form": NewPostForm(), "page_obj": page_obj},
-    )
+    else:
+        posts = Post.objects.all().order_by("-created_at")
+        paginator = Paginator(posts, 10)
+        page_number = request.GET.get("page")
+        page_obj = paginator.get_page(page_number)
+        return render(
+            request,
+            "network/index.html",
+            {"form": NewPostForm(), "page_obj": page_obj},
+        )
 
 
 def login_view(request: HttpRequest):
@@ -122,8 +123,7 @@ def profile(request: HttpRequest, username: str):
 @csrf_exempt
 @login_required
 def update_likes(request: HttpRequest):
-    username = request.user.get_username()
-    user = User.objects.get(username=username)
+    user = User.objects.get(pk=request.user.pk)
     data = json.loads(request.body)
     post_id = data["post_id"]
     post = Post.objects.get(pk=post_id)
@@ -145,8 +145,7 @@ def update_likes(request: HttpRequest):
 @csrf_exempt
 @login_required
 def follow_unfollow(request: HttpRequest):
-    username = request.user.get_username()
-    user = User.objects.get(username=username)
+    user = User.objects.get(pk=request.user.pk)
     data = json.loads(request.body)
     profile_id = data["profile_id"]
     _profile = User.objects.get(pk=int(profile_id))
