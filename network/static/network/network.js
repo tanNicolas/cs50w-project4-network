@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (followUnfollowButton != null) {
         followUnfollowButton.addEventListener("click", async function (event) {
             await follow(this.dataset.profileId);
+            window.location.reload();
         })
     }
 });
@@ -45,5 +46,5 @@ async function follow(profileId) {
             profile_id: profileId
         })
     })
-    location.reload();
+    return await request.json();
 }

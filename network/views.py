@@ -1,18 +1,17 @@
-from django.contrib.auth import authenticate, login, logout
-from django.db import IntegrityError
-from django.http import HttpResponse, HttpResponseRedirect, HttpRequest, JsonResponse
-from django.shortcuts import render
-from django.urls import reverse
-from django import forms
-from django.contrib import messages
-from django.core.paginator import Paginator
-from django.views.decorators.csrf import csrf_exempt
 import json
 
+from django import forms
+from django.contrib import messages
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db import IntegrityError
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
 
-
-from .models import User, Post
+from .models import Post, User
 
 
 class NewPostForm(forms.ModelForm):
@@ -130,11 +129,14 @@ def update_likes(request: HttpRequest):
     post = Post.objects.get(pk=post_id)
     if request.user in post.likes.all():
         post.likes.remove(user)
+        action = "unlike"
     else:
         post.likes.add(user)
+        action = "like"
     return JsonResponse(
         {
-            "message": "ok",
+            "message": "success",
+            "action": action,
         },
         status=200,
     )
@@ -150,14 +152,22 @@ def follow_unfollow(request: HttpRequest):
     _profile = User.objects.get(pk=int(profile_id))
     if _profile in user.following.all():
         user.following.remove(_profile)
+        action = "unfollow"
     else:
         user.following.add(_profile)
-    return JsonResponse({}, status=200)
+        action = "follow"
+    return JsonResponse(
+        {
+            "message": "success",
+            "action": action,
+        },
+        status=200,
+    )
 
 
+@login_required
 def following(request: HttpRequest):
-    username = request.user.get_username()
-    user = User.objects.get(username=username)
+    user = User.objects.get(pk=request.user.pk)
     following = user.following.all()
     posts = Post.objects.filter(user__in=following).order_by("-created_at")
     paginator = Paginator(posts, 10)
