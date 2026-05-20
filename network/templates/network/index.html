@@ -28,6 +28,11 @@
     {% for post in page_obj %}
         <div class="boxed" id="post{{ post.id }}">
             <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
+            {% if user.is_authenticated %}
+                {% if post.user == user %}
+                    <p><a href="#">Edit</a></p>
+                {% endif %}
+            {% endif %}
             <p>{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
             {% if user.is_authenticated %}
