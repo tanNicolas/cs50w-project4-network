@@ -23,10 +23,10 @@
             <h2><a href="{% url 'profile' username=post.user.username %}">{{ post.user.username }}</a></h2>
             {% if user.is_authenticated %}
                 {% if post.user == user %}
-                    <p><a href="#">Edit</a></p>
+                    <p><a class="edit-post" data-post-id="{{ post.id }}" href="#">Edit</a></p>
                 {% endif %}
             {% endif %}
-            <p>{{ post.content }}</p>
+            <p class="post-content" data-post-id="{{ post.id }}">{{ post.content }}</p>
             <p>{{ post.created_at }}</p>
             {% if user.is_authenticated %}
                 {% if user in post.likes.all %}

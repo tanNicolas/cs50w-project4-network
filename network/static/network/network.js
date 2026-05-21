@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const saveEditButton = document.createElement("button");
             saveEditButton.textContent = "Save";
             saveEditButton.className = "btn btn-primary save-edit";
+            saveEditButton.dataset.postId = this.dataset.postId
             paragraphSaveEditButton.appendChild(saveEditButton);
 
             post.insertBefore(paragraphPostTextArea, paragraphPostContent);
@@ -60,13 +61,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 paragraphPostTextArea.remove();
                 paragraphSaveEditButton.remove();
+
+                editPost(this.dataset.postId, postTextArea.value);
             })
         })
     })
 });
 
 function like(postId) {
-    fetch(`/like`, {
+    fetch('/like', {
         method: 'POST',
         body: JSON.stringify({
             post_id: postId,
@@ -75,11 +78,21 @@ function like(postId) {
 }
 
 async function follow(profileId) {
-    const request = await fetch(`/follow`, {
+    const request = await fetch('/follow', {
         method: 'POST',
         body: JSON.stringify({
             profile_id: profileId
         })
     })
     return await request.json();
+}
+
+function editPost(postId, newValue) {
+    fetch('/edit', {
+        method: 'POST',
+        body: JSON.stringify({
+            post_id: postId,
+            new_value: newValue,
+        })
+    })
 }

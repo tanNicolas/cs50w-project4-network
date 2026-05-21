@@ -177,3 +177,24 @@ def following(request: HttpRequest):
         "network/following.html",
         {"page_obj": page_obj},
     )
+
+
+@login_required
+@csrf_exempt
+def edit_post(request: HttpRequest):
+    data = json.loads(request.body)
+    edited_post_id = int(data["post_id"])
+    new_value = data["new_value"]
+    post = Post.objects.get(pk=edited_post_id)
+    user = User.objects.get(pk=request.user.pk)
+    if post.user != user:
+        return JsonResponse({}, status=200)
+    post.content = new_value
+    post.save()
+    return JsonResponse(
+        {
+            "post_id": edited_post_id,
+            "new_value": new_value,
+        },
+        status=200,
+    )
