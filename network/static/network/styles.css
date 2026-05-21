@@ -43,3 +43,12 @@ a.liked {
     color: red;
     text-decoration: none;
 }
+
+button.save-edit {
+    width: fit-content;
+    align-self: left;
+}
+
+textarea.edit-post {
+    width: 100%;
+}
