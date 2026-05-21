@@ -33,12 +33,12 @@ document.addEventListener('DOMContentLoaded', function () {
         element.addEventListener("click", function (event) {
             event.preventDefault();
             const post = document.querySelector(`div#post${this.dataset.postId}`)
-            const postContent = post.querySelector("p.post-content");
+            const paragraphPostContent = post.querySelector("p.post-content");
 
             const paragraphPostTextArea = document.createElement("p")
             const postTextArea = document.createElement("textarea");
             postTextArea.className = "edit-post"
-            postTextArea.value = postContent.textContent;
+            postTextArea.value = paragraphPostContent.textContent;
             paragraphPostTextArea.appendChild(postTextArea);
 
             const paragraphSaveEditButton = document.createElement("p")
@@ -47,11 +47,20 @@ document.addEventListener('DOMContentLoaded', function () {
             saveEditButton.className = "btn btn-primary save-edit";
             paragraphSaveEditButton.appendChild(saveEditButton);
 
-            post.insertBefore(paragraphPostTextArea, postContent);
-            post.insertBefore(paragraphSaveEditButton, postContent);
+            post.insertBefore(paragraphPostTextArea, paragraphPostContent);
+            post.insertBefore(paragraphSaveEditButton, paragraphPostContent);
 
             element.style.display = 'none';
-            postContent.style.display = 'none';
+            paragraphPostContent.style.display = 'none';
+
+            saveEditButton.addEventListener("click", function (event) {
+                paragraphPostContent.textContent = postTextArea.value;
+                element.style.display = 'block';
+                paragraphPostContent.style.display = 'block';
+
+                paragraphPostTextArea.remove();
+                paragraphSaveEditButton.remove();
+            })
         })
     })
 });
