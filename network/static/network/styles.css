@@ -52,3 +52,8 @@ button.save-edit {
 textarea.edit-post {
     width: 100%;
 }
+
+p.post-content,
+textarea.edit-post {
+    font-size: 20px;
+}
