@@ -88,7 +88,7 @@ async function follow(profileId) {
 }
 
 function editPost(postId, newValue) {
-    fetch('/edit', {
+    fetch('/edit-post', {
         method: 'POST',
         body: JSON.stringify({
             post_id: postId,
