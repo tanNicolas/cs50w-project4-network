@@ -6,12 +6,14 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
-from django.shortcuts import redirect, render
+from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
+from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import Post, User
+
+POSTS_PER_PAGE = 10
 
 
 class NewPostForm(forms.ModelForm):
@@ -26,10 +28,9 @@ def index(request: HttpRequest):
         new_post_form = NewPostForm(request.POST)
         if not new_post_form.is_valid():
             return render(request, "network/index.html", {"form": new_post_form})
-        new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
         messages.add_message(request, messages.SUCCESS, "Post successfully created")
         posts = Post.objects.all().order_by("-created_at")
-        paginator = Paginator(posts, 10)
+        paginator = Paginator(posts, POSTS_PER_PAGE)
         page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         return render(
@@ -39,7 +40,7 @@ def index(request: HttpRequest):
         )
     else:
         posts = Post.objects.all().order_by("-created_at")
-        paginator = Paginator(posts, 10)
+        paginator = Paginator(posts, POSTS_PER_PAGE)
         page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         return render(
@@ -110,7 +111,7 @@ def register(request: HttpRequest):
 def profile(request: HttpRequest, username: str):
     profile_user = User.objects.get(username=username)
     posts = Post.objects.filter(user=profile_user).order_by("-created_at")
-    paginator = Paginator(posts, 10)
+    paginator = Paginator(posts, POSTS_PER_PAGE)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     return render(
@@ -169,7 +170,7 @@ def following(request: HttpRequest):
     user = User.objects.get(pk=request.user.pk)
     following = user.following.all()
     posts = Post.objects.filter(user__in=following).order_by("-created_at")
-    paginator = Paginator(posts, 10)
+    paginator = Paginator(posts, POSTS_PER_PAGE)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     return render(
@@ -188,13 +189,23 @@ def edit_post(request: HttpRequest):
     post = Post.objects.get(pk=edited_post_id)
     user = User.objects.get(pk=request.user.pk)
     if post.user != user:
-        return JsonResponse({}, status=200)
+        return JsonResponse(
+            {
+                "post_id": edited_post_id,
+                "new_value": new_value,
+                "message": "failed",
+                "action": "edit-post",
+            },
+            status=403,
+        )
     post.content = new_value
     post.save()
     return JsonResponse(
         {
             "post_id": edited_post_id,
             "new_value": new_value,
+            "message": "success",
+            "action": "edit-post",
         },
         status=200,
     )
