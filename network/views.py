@@ -148,8 +148,8 @@ def update_likes(request: HttpRequest):
 def follow_unfollow(request: HttpRequest):
     user = User.objects.get(pk=request.user.pk)
     data = json.loads(request.body)
-    profile_id = data["profile_id"]
-    _profile = User.objects.get(pk=int(profile_id))
+    profile_id = int(data["profile_id"])
+    _profile = User.objects.get(pk=profile_id)
     if _profile in user.following.all():
         user.following.remove(_profile)
         action = "unfollow"
