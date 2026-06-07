@@ -9,7 +9,7 @@ urlpatterns = [
     path("register", views.register, name="register"),
     path("profile/<str:username>", views.profile, name="profile"),
     path("like", views.update_likes, name="update_likes"),
-    path("follow", views.follow_unfollow, name="follow_unfollow"),
+    path("follow-unfollow", views.follow_unfollow, name="follow_unfollow"),
     path("following", views.following, name="following"),
     path("edit-post", views.edit_post, name="edit_post"),
 ]

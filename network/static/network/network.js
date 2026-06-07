@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
       this.classList.toggle("not-liked");
     });
   });
+
   const followUnfollowButton = document.querySelector(
     "button#follow, button#unfollow",
   );
@@ -80,7 +81,7 @@ function like(postId) {
 }
 
 async function follow(profileId) {
-  const request = await fetch("/follow", {
+  const request = await fetch("/follow-unfollow", {
     method: "POST",
     body: JSON.stringify({
       profile_id: profileId,
