@@ -28,6 +28,8 @@ def index(request: HttpRequest):
         new_post_form = NewPostForm(request.POST)
         if not new_post_form.is_valid():
             return render(request, "network/index.html", {"form": new_post_form})
+        new_post = Post.objects.create(user=request.user, **new_post_form.cleaned_data)
+        new_post.save()
         messages.add_message(request, messages.SUCCESS, "Post successfully created")
         posts = Post.objects.all().order_by("-created_at")
         paginator = Paginator(posts, POSTS_PER_PAGE)
