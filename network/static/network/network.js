@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (followUnfollowButton) {
     followUnfollowButton.addEventListener("click", async function (event) {
       await follow(this.dataset.profileId);
+      // Reload to refresh the followers count
       window.location.reload();
     });
   }
@@ -39,37 +40,46 @@ document.addEventListener("DOMContentLoaded", function () {
   editLinks.forEach((element) => {
     element.addEventListener("click", function (event) {
       event.preventDefault();
-      const post = document.querySelector(`div#post${this.dataset.postId}`);
+      const post = document.querySelector(`div#post${element.dataset.postId}`);
+      const postId = element.dataset.postId;
       const paragraphPostContent = post.querySelector("p.post-content");
 
+      // Create a paragraph for the textarea element and fill it with the post content
       const paragraphPostTextArea = document.createElement("p");
       const postTextArea = document.createElement("textarea");
       postTextArea.className = "edit-post";
       postTextArea.value = paragraphPostContent.textContent;
       paragraphPostTextArea.appendChild(postTextArea);
 
+      // Create a p for the save button
       const paragraphSaveEditButton = document.createElement("p");
       const saveEditButton = document.createElement("button");
       saveEditButton.textContent = "Save";
       saveEditButton.className = "btn btn-primary save-edit";
-      saveEditButton.dataset.postId = this.dataset.postId;
+      saveEditButton.dataset.postId = postId;
       paragraphSaveEditButton.appendChild(saveEditButton);
 
+      // Order the created ps
       post.insertBefore(paragraphPostTextArea, paragraphPostContent);
       post.insertBefore(paragraphSaveEditButton, paragraphPostContent);
 
+      // Hide the edit link and the p with the previous post content
       element.style.display = "none";
       paragraphPostContent.style.display = "none";
 
       saveEditButton.addEventListener("click", function (event) {
+        // When clicking on save update the DOM with the edit text
         paragraphPostContent.textContent = postTextArea.value;
+        // Unhide that of line 67 and 68
         element.style.display = "block";
         paragraphPostContent.style.display = "block";
 
+        // Remove from the DOM these
         paragraphPostTextArea.remove();
         paragraphSaveEditButton.remove();
 
-        editPost(this.dataset.postId, postTextArea.value);
+        // Save the edit in db
+        editPost(postId, postTextArea.value);
       });
     });
   });
