@@ -1,36 +1,40 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const likes = document.querySelectorAll("a.liked, a.not-liked");
-  likes.forEach((element) => {
+  // Add like and unlike event listeners
+  const heartCharacter = document.querySelectorAll("a.liked, a.not-liked");
+  heartCharacter.forEach((element) => {
     element.addEventListener("click", function (event) {
       event.preventDefault();
 
-      const postId = this.dataset.postId;
+      const postId = element.dataset.postId;
       const post = document.querySelector(`div#post${postId}`);
+      const likesCount = post.querySelector("span.likes-count");
 
-      if (this.classList.value === "liked") {
-        this.textContent = "♡";
-        post.querySelector("span.likes-number").textContent--;
-        like(postId);
+      if (element.classList.value === "liked") {
+        element.textContent = "♡";
+        likesCount.textContent--;
       } else {
-        this.textContent = "❤︎";
-        post.querySelector("span.likes-number").textContent++;
-        like(postId);
+        element.textContent = "❤︎";
+        likesCount.textContent++;
       }
 
-      this.classList.toggle("liked");
-      this.classList.toggle("not-liked");
+      // These two toggles switch the classes
+      element.classList.toggle("liked");
+      element.classList.toggle("not-liked");
+
+      dbUpdateLikes(postId);
     });
   });
-
+  // Add follow and unfollow event listeners
   const followUnfollowButton = document.querySelector(
     "button#follow, button#unfollow",
   );
-  if (followUnfollowButton != null) {
+  if (followUnfollowButton) {
     followUnfollowButton.addEventListener("click", async function (event) {
       await follow(this.dataset.profileId);
       window.location.reload();
     });
   }
+  // Add edit post event listeners
   const editLinks = document.querySelectorAll("a.edit-post");
   editLinks.forEach((element) => {
     element.addEventListener("click", function (event) {
@@ -71,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-function like(postId) {
+function dbUpdateLikes(postId) {
   fetch("/like", {
     method: "POST",
     body: JSON.stringify({
