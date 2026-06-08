@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function dbUpdateLikes(postId) {
-  fetch("/like", {
+  fetch("/update-likes", {
     method: "POST",
     body: JSON.stringify({
       post_id: postId,
