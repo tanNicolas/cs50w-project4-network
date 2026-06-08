@@ -56,4 +56,5 @@ textarea.edit-post {
 p.post-content,
 textarea.edit-post {
     font-size: 20px;
+    overflow-wrap: break-word;
 }
