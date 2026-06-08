@@ -193,8 +193,6 @@ def edit_post(request: HttpRequest):
     if post.user != user:
         return JsonResponse(
             {
-                "post_id": edited_post_id,
-                "new_value": new_value,
                 "message": "failed",
                 "action": "edit-post",
             },
