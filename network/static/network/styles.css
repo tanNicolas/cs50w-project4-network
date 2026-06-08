@@ -58,3 +58,7 @@ textarea.edit-post {
     font-size: 20px;
     overflow-wrap: break-word;
 }
+
+span.comment-section {
+    text-decoration: line-through;
+}
