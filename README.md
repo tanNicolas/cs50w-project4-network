@@ -1,18 +1,19 @@
-# CS50W Project 4 — Network
+# CS50W Project 4: Network
 
 A social network built with Django and Bootstrap 4 as part of
 [CS50's Web Programming with Python and JavaScript](https://cs50.harvard.edu/web/).
 Users can register, log in, write short posts, follow other users, browse a
-following feed, like/unlike posts, and edit their own posts.  
-You can visit a hosted version on AWS Lightsail [here](https://django-network.xvj2pe3jhppsc.us-east-1.cs.amazonlightsail.com/).
+following feed, like/unlike posts, and edit their own posts.
 
 > **Specification:** <https://cs50.harvard.edu/web/projects/4/network/>
+
+You can visit a hosted version on AWS Lightsail [here](https://django-network.xvj2pe3jhppsc.us-east-1.cs.amazonlightsail.com/).
 
 ## Demo
 
 A video is **required** by the course
 
-[![Project3](https://img.youtube.com/vi/mGDJ24aGXvA/0.jpg)](https://www.youtube.com/watch?v=mGDJ24aGXvA)
+[![Project4](https://img.youtube.com/vi/mGDJ24aGXvA/0.jpg)](https://www.youtube.com/watch?v=mGDJ24aGXvA)
 
 ## Features
 
