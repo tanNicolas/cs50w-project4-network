@@ -1,0 +1,10 @@
+asgiref==3.14.0
+django==6.1.4
+django-stubs==6.1.4
+django-stubs-ext==6.1.4
+gunicorn==27.0.1
+python-dotenv==1.2.5
+sqlparse==0.6.1
+types-pyyaml==6.0.12.20261226
+typing-extensions==4.16.0
+whitenoise==6.12.0
